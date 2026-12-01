@@ -53,8 +53,21 @@ Resultados a 3,0 Å, con 343 CZ y el ruido de la consigna (40 circuitos de entre
 
 vnCDR queda más cerca de la exacta que CDR. La diferencia es chica y entra dentro de las barras de error. En validación cruzada (predecir circuitos que el modelo no vio), vnCDR erra 5,8 mHa y CDR 6,3 mHa.
 
+<p align="center">
+  <img src="figuras/vncdr_h4.png" alt="Comparación de ZNE, CDR y vnCDR a 3,0 Å y según la distancia" width="900">
+</p>
+
+A 1,0 y 2,0 Å el circuito tiene más del doble de CZ (~760) y el error sin mitigar sube a 360–560 mHa. Ahí ningún método llega a precisión química:
+
+- **vnCDR mejora a CDR a 2,0 Å** (53 contra 79 mHa), y a 1,0 Å empatan.
+- **ZNE siempre se pasa por debajo de la energía exacta.** Ese resultado es físicamente imposible.
+- **El modelo puede validar bien y aun así errarle al circuito real.** A 2,0 Å, CDR predice los circuitos de entrenamiento con 13 mHa de error, pero se equivoca por 79 mHa en el circuito real, porque los circuitos casi-Clifford no se parecen lo suficiente al circuito real. Es el problema clásico de machine learning cuando los datos de entrenamiento no representan el caso real.
+
+A 1,0 y 2,0 Å usamos 24 circuitos de entrenamiento y 6 mediciones del objetivo para que cada distancia tarde ~15 minutos.
+
 ```bash
 python extensiones/experimento_vncdr.py 3.0   # ~3 minutos
+python extensiones/figura_vncdr.py
 ```
 
 ## Presentación

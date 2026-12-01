@@ -32,18 +32,18 @@ a1.grid(axis="x", color=GRILLA); a1.set_ylim(3.6, -0.6)
 # Panel 2: error de las tres mitigaciones según la distancia
 d = [r["d"] for r in res]
 a2.axhspan(-1.6, 1.6, color="#1baf7a", alpha=0.12, lw=0)
-a2.text(d[0] - 0.08, 1.9, "precisión química (±1,6 mHa)", color=TINTA2, fontsize=8.5)
+a2.text(d[0] + 0.3, -3, "banda verde: precisión química (±1,6 mHa)", color=TINTA2, fontsize=8.5, ha="center", va="top")
 a2.axhline(0, color=TINTA2, lw=1)
 desp = {"ZNE": -0.04, "CDR": 0.0, "vnCDR": 0.04}
 for m in ["ZNE", "CDR", "vnCDR"]:
     e = [r["metodos"][m]["error_mHa"] for r in res]; b = [r["metodos"][m]["barra_mHa"] for r in res]
     a2.errorbar([x + desp[m] for x in d], e, yerr=b, fmt="-o", ms=6, lw=2, capsize=3, color=COLORES[m],
                 markeredgecolor="white", markeredgewidth=1.5, label=m)
-sm = ", ".join(f"{r['metodos']['Sin mitigar']['error_mHa']:.0f}" for r in res)
-a2.set_xlabel("Distancia entre átomos d (Å)"); a2.set_ylabel("Error (mHa)")
-a2.set_title(f"Error con mitigación · sin mitigar: {sm} mHa", loc="left", color=TINTA, fontsize=11)
-a2.grid(axis="y", color=GRILLA); a2.set_xticks(d)
-a2.legend(frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.16))
+a2.set_xlabel("Distancia entre átomos d · CZ del circuito · error sin mitigar"); a2.set_ylabel("Error (mHa)")
+a2.set_title("Error de cada mitigación según la distancia", loc="left", color=TINTA, fontsize=11)
+etiquetas = [f"{r['d']:.1f} Å".replace(".", ",") + f"\n{r['cz']} CZ\n{r['metodos']['Sin mitigar']['error_mHa']:.0f} mHa" for r in res]
+a2.grid(axis="y", color=GRILLA); a2.set_xticks(d, etiquetas)
+a2.legend(frameon=False, ncol=1, loc="upper right")
 
 fig.suptitle("Extensión posterior al QuantumJam: vnCDR (CDR con varios niveles de ruido)",
              x=0.01, ha="left", color=TINTA, fontsize=12.5, fontweight="bold")
