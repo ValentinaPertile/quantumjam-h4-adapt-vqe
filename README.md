@@ -36,6 +36,27 @@ Calculamos con VQE la curva de energía de **H₄ lineal** (8 qubits, STO-3G) mi
 - Una energía mitigada también hay que chequearla: ZNE dio un valor por debajo de la energía exacta, algo imposible.
 - El límite hoy no es el algoritmo sino el ruido: menos compuertas de dos qubits pesa más que menos qubits.
 
+## Extensión posterior al QuantumJam: vnCDR
+
+> Esto lo agregamos **después de la competencia**. No es parte de lo que presentamos.
+
+En la Jam usamos CDR: un modelo aprende a corregir la energía con ruido a partir de circuitos casi-Clifford, cuya energía exacta se calcula en una computadora clásica. **vnCDR** ([Lowe et al., 2021](https://doi.org/10.1103/PhysRevResearch.3.033098)) combina esa idea con ZNE. Cada circuito de entrenamiento se mide a tres niveles de ruido (×1, ×3, ×5) y el modelo aprende E_exacta ≈ c₀ + c₁·E(×1) + c₃·E(×3) + c₅·E(×5).
+
+Resultados a 3,0 Å, con 343 CZ y el ruido de la consigna (40 circuitos de entrenamiento y 10 mediciones independientes):
+
+| Método | Error vs energía exacta |
+|---|---|
+| Sin mitigar | 186 ± 3 mHa |
+| ZNE | −14 ± 6 mHa |
+| CDR | 7 ± 4 mHa |
+| **vnCDR** | **5 ± 5 mHa** |
+
+vnCDR queda más cerca de la exacta que CDR. La diferencia es chica y entra dentro de las barras de error. En validación cruzada (predecir circuitos que el modelo no vio), vnCDR erra 5,8 mHa y CDR 6,3 mHa.
+
+```bash
+python extensiones/experimento_vncdr.py 3.0   # ~3 minutos
+```
+
 ## Presentación
 
 Las 12 diapositivas que presentamos en la final están en [`presentacion/Presentacion_QuantumJam2026_H4.pdf`](presentacion/Presentacion_QuantumJam2026_H4.pdf), con los valores finales del notebook.
@@ -59,4 +80,5 @@ Gracias a ITBA Computer Society por la organización y el material de los [works
 - Weinstein, *Modified Ritz method*, PNAS 20, 529 (1934).
 - Temme, Bravyi, Gambetta, *Error mitigation for short-depth quantum circuits*, Physical Review Letters 119, 180509 (2017).
 - Czarnik et al., *Error mitigation with Clifford quantum-circuit data*, Quantum 5, 592 (2021).
+- Lowe et al., *Unified approach to data-driven quantum error mitigation*, Physical Review Research 3, 033098 (2021).
 - Kandala et al., *Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets*, Nature 549, 242 (2017).
