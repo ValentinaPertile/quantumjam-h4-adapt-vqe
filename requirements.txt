@@ -1,0 +1,8 @@
+qiskit==2.6.2
+qiskit-aer==0.18.4
+pyscf==2.15.1
+pylatexenc==2.11
+numpy
+scipy
+pandas
+matplotlib
