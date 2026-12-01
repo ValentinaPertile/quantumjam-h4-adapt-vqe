@@ -36,6 +36,10 @@ Calculamos con VQE la curva de energía de **H₄ lineal** (8 qubits, STO-3G) mi
 - Una energía mitigada también hay que chequearla: ZNE dio un valor por debajo de la energía exacta, algo imposible.
 - El límite hoy no es el algoritmo sino el ruido: menos compuertas de dos qubits pesa más que menos qubits.
 
+## Presentación
+
+Las 12 diapositivas que presentamos en la final están en [`presentacion/Presentacion_QuantumJam2026_H4.pdf`](presentacion/Presentacion_QuantumJam2026_H4.pdf), con los valores finales del notebook.
+
 ## Cómo usarlo
 
 El notebook ya está ejecutado. Para correrlo, abrilo en Colab con el botón de arriba (~30 min). El código también está como módulo de Python en `h4_adapt/`:
