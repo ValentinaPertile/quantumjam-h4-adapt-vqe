@@ -2,7 +2,12 @@
 
 🥈 **Segundo puesto en el [QuantumJam 2026](https://quantumjam.com.ar)** (ITBA Computer Society)
 
-**Equipo Schrödinger's Cats:** Valentina Pértile de la Vega · Luana Suárez Pavicich · Brenda Conti · Macarena Romero Olmo
+**Equipo Schrödinger's Cats**
+
+- Valentina Pértile de la Vega
+- Luana Suárez Pavicich
+- Brenda Conti
+- Macarena Romero Olmo
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ValentinaPertile/quantumjam-h4-adapt-vqe/blob/main/QuantumJam2026_H4_ADAPT_VQE.ipynb)
 
@@ -43,4 +48,11 @@ python ejemplo.py 2.5      # un punto de la curva en ~20 segundos
 ---
 
 Gracias a ITBA Computer Society por la organización y el material de los [workshops](https://github.com/Computer-Society-ITBA/quantumjam-workshops).
-Referencia principal: Grimsley et al., *An adaptive variational algorithm for exact molecular simulations on a quantum computer*, Nature Communications 10, 3007 (2019).
+
+## Referencias
+
+- Grimsley et al., *An adaptive variational algorithm for exact molecular simulations on a quantum computer*, Nature Communications 10, 3007 (2019).
+- Weinstein, *Modified Ritz method*, PNAS 20, 529 (1934).
+- Temme, Bravyi, Gambetta, *Error mitigation for short-depth quantum circuits*, Physical Review Letters 119, 180509 (2017).
+- Czarnik et al., *Error mitigation with Clifford quantum-circuit data*, Quantum 5, 592 (2021).
+- Kandala et al., *Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets*, Nature 549, 242 (2017).
